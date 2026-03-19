@@ -1,0 +1,55 @@
+graph TD
+    subgraph Planning Layer (CrewAI-like Orchestration)
+        A[Mission Planning Agent: "Pick up object A"] --> B[Task Decomposition Agent: "Go to pre-pick position"]
+        B --> C[Task Decomposition Agent: "Approach object A"]
+        C --> D[Task Decomposition Agent: "Grasp object A"]
+        D --> E[Task Decomposition Agent: "Retract from object A"]
+    end
+
+    subgraph Execution Layer (Swarm-like Interaction)
+        F[Kinematics Agent] --> G[Motor Control Agent]
+    end
+
+    subgraph Safety Layer (Swarm-like Interaction)
+        H[Safety Monitor Agent]
+    end
+
+    subgraph Perception Layer
+        I[Vision Agent] --> J[Sensor Fusion Agent]
+        J --> H
+    end
+
+    subgraph Hardware Interface
+        K[UR5e Robot]
+    end
+
+    B --> F;
+    C --> F;
+    D --> L[Gripper Control Agent];
+    E --> F;
+
+    G --> K;
+    K --> G;
+    K --> I;
+
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style B fill:#f9f,stroke:#333,stroke-width:2px
+    style C fill:#f9f,stroke:#333,stroke-width:2px
+    style D fill:#f9f,stroke:#333,stroke-width:2px
+    style E fill:#f9f,stroke:#333,stroke-width:2px
+
+    style F fill:#9f9,stroke:#333,stroke-width:2px
+    style G fill:#9f9,stroke:#333,stroke-width:2px
+    style L fill:#9f9,stroke:#333,stroke-width:2px
+
+    style H fill:#fcc,stroke:#333,stroke-width:2px
+    style I fill:#ccf,stroke:#333,stroke-width:2px
+    style J fill:#ccf,stroke:#333,stroke-width:2px
+
+    subgraph Real-time Safety Override Workflow
+        J --> H;
+        H -- Collision Detected --> G[Motor Control Agent];
+        G -- Override Command: STOP --> K;
+        H -- Safety Status Update --> F;
+        F -- Recalculate Path --> G;
+    end

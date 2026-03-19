@@ -1,0 +1,30 @@
+# data/sample_program.script
+# This is a sample URScript program for a pick-and-place task.
+
+# Define waypoints (p[x, y, z, rx, ry, rz] format)
+# Required points for safety and task completion
+def my_program():
+    # Start position (Required)
+    movej(p[0.1, -0.2, 0.3, 0, 3.14, 0], a=1.0, v=0.5)
+
+    # Approach position (Optional, for smooth trajectory)
+    movel(p[0.15, -0.2, 0.25, 0, 3.14, 0], a=0.8, v=0.3)
+
+    # Pick position (Required)
+    movel(p[0.15, -0.2, 0.1, 0, 3.14, 0], a=0.5, v=0.1)
+    # Gripper command (not a move command, ignore for point classification)
+    set_digital_out(0, True)
+
+    # Retract position (Optional, for safety)
+    movel(p[0.15, -0.2, 0.25, 0, 3.14, 0], a=0.8, v=0.3)
+
+    # Intermediate point (Optional, for path planning)
+    movej(p[0.3, 0.1, 0.4, 0, 3.14, 0], a=1.0, v=0.5)
+
+    # Place position (Required)
+    movel(p[0.3, 0.1, 0.1, 0, 3.14, 0], a=0.5, v=0.1)
+    set_digital_out(0, False)
+
+    # Home position (Required)
+    movej(p[0.1, -0.2, 0.3, 0, 3.14, 0], a=1.0, v=0.5)
+end

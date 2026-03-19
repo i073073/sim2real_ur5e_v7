@@ -1,0 +1,21 @@
+# config/rl_environment_settings.yaml
+environment:
+  name: "UR5e_PickAndPlace_Sim"
+  state_space:
+    type: "Box"
+    shape: [12] # joint_positions (6) + joint_velocities (6)
+    low: [-6.28, -6.28, -3.14, -6.28, -6.28, -6.28, -3.14, -3.14, -3.14, -3.14, -3.14, -3.14]
+    high: [6.28, 6.28, 3.14, 6.28, 6.28, 6.28, 3.14, 3.14, 3.14, 3.14, 3.14, 3.14]
+  action_space:
+    type: "Box"
+    shape: [6] # joint_velocity_commands (rad/s)
+    low: [-1.0] * 6
+    high: [1.0] * 6
+
+reward_function:
+  target_position: [0.5, 0.2, 0.3] # 목표 TCP 위치 [x, y, z]
+  weights:
+    distance_penalty: -1.0       # 목표 TCP와의 거리 제곱에 비례하는 페널티
+    success_bonus: 100.0         # 목표 도달 시 보상
+    collision_penalty: -50.0     # 충돌 시 큰 페널티
+    velocity_penalty: -0.01      # 과도한 속도에 대한 페널티 (안정성 확보)

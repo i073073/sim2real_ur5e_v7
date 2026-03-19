@@ -1,0 +1,19 @@
+# config/sdr_settings.yaml
+simulation_parameters:
+  # Base parameters from URDF/physics engine
+  link_length_offset: 0.001 # Base offset (1mm)
+  friction_coefficient: 0.8 # Base friction coefficient
+
+domain_randomization:
+  # Structured noise configuration based on Sim2Real analysis results
+  # Noise distribution parameters derived from ReplayEngine analysis
+  # Example: If ReplayEngine reports high error for elbow joint, increase noise range for elbow friction.
+  noise_type: "gaussian"
+  noise_scale_factor: 1.0 # Overall noise scale
+
+  # Parameter specific noise ranges (based on analysis feedback)
+  parameter_noise_ranges:
+    link_length_offset: [0.000, 0.005] # Randomize link length offset up to 5mm
+    joint_friction_shoulder_pan: [0.7, 0.9]
+    joint_friction_elbow: [0.5, 1.0] # Wider range for elbow due to higher observed error
+    sensor_noise_stddev: [0.001, 0.01] # Randomize sensor noise level

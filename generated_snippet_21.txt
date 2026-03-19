@@ -1,0 +1,17 @@
+# Validation Test Scenario (Mocking data outside limits)
+# Assume elbow_joint (index 2) position is 3.5 rad, exceeding limit [ -3.14, 3.14]
+mock_invalid_state = RobotState(
+    timestamp=time.time(),
+    joint_positions=[0.1, -1.57, 3.5, -1.57, -1.57, 0.0], # Invalid elbow position
+    joint_velocities=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    safety_status="NORMAL",
+    is_moving=False
+)
+
+# Run validation test
+validator = DataValidator(config['data_validation'])
+is_valid = validator.validate_robot_state(mock_invalid_state)
+
+# Expected result:
+# [Data Quality Warning] Joint position out of physical limits: [0.1, -1.57, 3.5, -1.57, -1.57, 0.0]
+# is_valid = False

@@ -1,0 +1,19 @@
+# config/simulation_settings.yaml
+simulation:
+  name: "UR5e_Sim2Real_Environment"
+  physics_engine: "GenesisPhysics"
+  timestep: 0.001 # 1ms simulation step
+
+robot:
+  model_path: "data/ur5e.urdf"
+  base_position: [0, 0, 0]
+  joint_names: ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint", "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"]
+  initial_joint_positions: [0, -1.57, 1.57, -1.57, -1.57, 0] # Home position
+
+# TCP offset configuration for visualization and control
+# The TCP is defined relative to the wrist_3_link.
+# This corresponds to the tool0_fixed_joint origin in the URDF.
+tcp_offset:
+  x: 0.0
+  y: 0.0
+  z: 0.050 # 50mm offset along the z-axis of wrist_3_link

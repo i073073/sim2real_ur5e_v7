@@ -1,0 +1,21 @@
+# config/settings.yaml
+robot:
+  ip_address: "192.168.56.101" # URSim 가상 머신 IP 주소
+  rtde_receive_port: 30004
+  rtde_control_port: 30003
+
+logging:
+  log_directory: "data/raw_data"
+  log_frequency_hz: 10 # 10Hz 관절값 로깅
+  data_format: "jsonl" # JSON Lines format
+  max_file_size_mb: 100 # 파일 크기 제한 (MLOps 플랫폼 업로드 단위)
+
+data_validation:
+  joint_limits: # UR5e 관절별 물리적 한계 (rad)
+    shoulder_pan_joint: [-6.28, 6.28]
+    shoulder_lift_joint: [-6.28, 6.28]
+    elbow_joint: [-3.14, 3.14]
+    wrist_1_joint: [-6.28, 6.28]
+    wrist_2_joint: [-6.28, 6.28]
+    wrist_3_joint: [-6.28, 6.28]
+  velocity_threshold: 3.14 # 최대 관절 속도 (rad/s)

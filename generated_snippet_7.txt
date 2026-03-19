@@ -1,0 +1,85 @@
+# data/ur5e.urdf
+<?xml version="1.0" ?>
+<robot name="ur5e">
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://ur_description/meshes/ur5e/visual/base.dae"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <link name="shoulder_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://ur_description/meshes/ur5e/visual/shoulder.dae"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <joint name="shoulder_pan_joint" type="revolute">
+        <parent link="base_link"/>
+        <child link="shoulder_link"/>
+        <origin xyz="0 0 0.163" rpy="0 0 0"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-6.28" upper="6.28" velocity="3.14"/>
+    </joint>
+
+    <link name="upper_arm_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://ur_description/meshes/ur5e/visual/upperarm.dae"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <joint name="shoulder_lift_joint" type="revolute">
+        <parent link="shoulder_link"/>
+        <child link="upper_arm_link"/>
+        <origin xyz="0 0.138 0" rpy="0 1.5708 0"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-6.28" upper="6.28" velocity="3.14"/>
+    </joint>
+
+    <link name="forearm_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://ur_description/meshes/ur5e/visual/forearm.dae"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <joint name="elbow_joint" type="revolute">
+        <parent link="upper_arm_link"/>
+        <child link="forearm_link"/>
+        <origin xyz="0 -0.120 0.425" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-3.14" upper="3.14" velocity="3.14"/>
+    </joint>
+
+    <!-- ... (wrist_1, wrist_2, wrist_3 links and joints omitted for brevity) ... -->
+
+    <link name="wrist_3_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://ur_description/meshes/ur5e/visual/wrist3.dae"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <joint name="wrist_3_joint" type="revolute">
+        <parent link="wrist_2_link"/>
+        <child link="wrist_3_link"/>
+        <origin xyz="0 0 0.0996" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-6.28" upper="6.28" velocity="3.14"/>
+    </joint>
+
+    <!-- Tool Center Point (TCP) definition -->
+    <link name="tool0"/>
+    <joint name="tool0_fixed_joint" type="fixed">
+        <parent link="wrist_3_link"/>
+        <child link="tool0"/>
+        <origin xyz="0 0 0.050" rpy="0 0 0"/> <!-- 50mm offset -->
+    </joint>
+</robot>

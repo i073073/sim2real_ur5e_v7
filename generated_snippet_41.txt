@@ -1,0 +1,36 @@
+graph TD
+    subgraph MLOps Data Pipeline
+        A[URSim Data Collection: RobotState] --> B[Data Preprocessing: State-Action Pairs]
+    end
+
+    subgraph AI Model Training Pipeline
+        subgraph Imitation Learning
+            B --> C[Behavioral Cloning (MLP) Training]
+            C --> D[Pre-trained Policy Model (models/imitation_policy.pth)]
+        end
+
+        subgraph Reinforcement Learning Optimization
+            D --> E[PPO Agent Initialization]
+            E --> F[RL Hyperparameter Optimization (GA/Bayesian)]
+            F --> G[PPO Agent Training Loop]
+            G --> H[Optimized Policy Model]
+        end
+    end
+
+    subgraph Sim2Real Verification & Deployment
+        H --> I[Sim2Real Replay Engine]
+        I --> J[Performance Comparison Dashboard]
+        H --> K[Deployment to Execution Layer]
+    end
+
+    style A fill:#ccf,stroke:#333,stroke-width:2px
+    style B fill:#ccf,stroke:#333,stroke-width:2px
+    style C fill:#f9f,stroke:#333,stroke-width:2px
+    style D fill:#f9f,stroke:#333,stroke-width:2px
+    style E fill:#9f9,stroke:#333,stroke-width:2px
+    style F fill:#9f9,stroke:#333,stroke-width:2px
+    style G fill:#9f9,stroke:#333,stroke-width:2px
+    style H fill:#9f9,stroke:#333,stroke-width:2px
+    style I fill:#fcc,stroke:#333,stroke-width:2px
+    style J fill:#fcc,stroke:#333,stroke-width:2px
+    style K fill:#fcc,stroke:#333,stroke-width:2px
